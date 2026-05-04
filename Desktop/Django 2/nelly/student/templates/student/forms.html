@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ title }}</title>
+</head>
+<body>
+
+    <h1>{{ title }}</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <p>
+            <label>Name:</label><br>
+            <input type="text" name="name" value="{{ student.name|default:'' }}">
+        </p>
+
+        <p>
+            <label>Age:</label><br>
+            <input type="number" name="age" value="{{ student.age|default:'' }}">
+        </p>
+
+        <p>
+            <label>Email:</label><br>
+            <input type="email" name="email" value="{{ student.email|default:'' }}">
+        </p>
+
+        <button type="submit">
+            {% if student %}Update{% else %}Save{% endif %}
+        </button>
+    </form>
+
+    <br>
+    <a href="{% url 'student_list' %}">Back to list</a>
+
+</body>
+</html>
